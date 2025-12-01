@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: payment-service-deployment }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: payment-service } }
+  template:
+    metadata: { labels: { app: payment-service } }
+    spec:
+      containers:
+      - name: payment-service
+        image: payment-service:1.0
+        imagePullPolicy: Never
+        ports: [{ containerPort: 8084 }]
+        envFrom:
+          - configMapRef:
+              name: config
+          - secretRef:
+              name: secrets 
+        livenessProbe:
+          httpGet: { path: /actuator/health, port: 8084 }
+          initialDelaySeconds: 20
+          periodSeconds: 10
+        readinessProbe:
+          httpGet: { path: /actuator/health, port: 8084 }
+          initialDelaySeconds: 25
+          periodSeconds: 10

@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - secrets.yaml
+  - configMap.yml
+  - infra.yaml          
+
+  - apiGateway/deployment.yml
+  - apiGateway/ingress.yml
+  - apiGateway/service.yml
+  - authService/deployment.yml
+  - authService/service.yml
+  - orderService/deployment.yml
+  - orderService/service.yml
+  - paymentService/deployment.yml
+  - paymentService/service.yml
+  - userService/deployment.yml
+  - userService/service.yml
