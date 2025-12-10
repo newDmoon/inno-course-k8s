@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config
+data:
+  SPRING_PROFILES_ACTIVE: "dev"
+  
+  USER_SERVICE_URI: "http://user-service:8080"
+  AUTH_SERVICE_URI: "http://auth-service:8081"
+  ORDER_SERVICE_URI: "http://order-service:8082"
+  PAYMENT_SERVICE_URI: "http://payment-service:8084"
+
+  DATASOURCE_URL_USERSERVICE: jdbc:postgresql://postgres-user-service:5432/user_service
+  DATASOURCE_URL_AUTHSERVICE: jdbc:postgresql://postgres-auth-service:5432/auth_service
+  DATASOURCE_URL_ORDERSERVICE: jdbc:postgresql://postgres-order-service:5432/order_service
+  DATASOURCE_URL_PAYMENTSERVICE: "mongodb://mongo-payment-service:27017/payment_service"
+
+  USER_SERVICE_DB: user_service
+  AUTH_SERVICE_DB: auth_service
+  ORDER_SERVICE_DB: order_service
+  PAYMENT_SERVICE_DB: payment_service
+
+  REDIS_HOST: "redis-service" 
+  REDIS_PORT: "6379"
+  REDIS_TIMEOUT: "2000ms"
+  
+  KAFKA_BOOTSTRAP_SERVERS: "kafka-service:9092"
+

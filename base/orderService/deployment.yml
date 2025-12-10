@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: order-service-deployment }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: order-service } }
+  template:
+    metadata: { labels: { app: order-service } }
+    spec:
+      containers:
+      - name: order-service
+        image: order-service:1.0
+        imagePullPolicy: Never
+        ports: [{ containerPort: 8082 }]
+        envFrom:
+          - configMapRef:
+              name: config
+          - secretRef:
+              name: secrets 
+        livenessProbe:
+          httpGet: { path: /actuator/health, port: 8082 }
+          initialDelaySeconds: 20
+          periodSeconds: 10
+        readinessProbe:
+          httpGet: { path: /actuator/health, port: 8082 }
+          initialDelaySeconds: 25
+          periodSeconds: 10
